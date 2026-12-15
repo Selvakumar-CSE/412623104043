@@ -17,7 +17,7 @@ function isProductInCart(id) {
 }
 function getCartTotal() {
   let total = 0;
-  for (let i = 0; i <= cart.length; i++) { total += cart[i].price * cart[i].qty; }
+  for (let i = 0; i < cart.length; i++) { total += cart[i].price * cart[i].qty; }
   return total;
 }
 function renderCart() {
