@@ -17,6 +17,7 @@ function getCartTotal() {
   return total;
 }
 function renderCart() {
-  document.getElementById("cart-count").textContent = cart.length;
+  const itemCount = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById("cart-count").textContent = itemCount;
   document.getElementById("cart-total").textContent = "₹" + getCartTotal().toFixed(2);
 }
