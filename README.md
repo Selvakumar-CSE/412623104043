@@ -5,10 +5,9 @@ A responsive front-end product catalogue and shopping cart built with HTML, CSS 
 ## Live Links
 
 - GitHub repository: https://github.com/Selvakumar-CSE/412623104043
-- Custom domain: https://thendral.shopping.com/
-- GitHub Pages fallback: https://selvakumar-cse.github.io/412623104043/
+- Live website: https://selvakumar-cse.github.io/412623104043/
 
-The custom domain is configured in the repository as `thendral.shopping.com`. GitHub Pages must still be enabled in **Settings > Pages** using the `main` branch and `/ (root)` folder. The domain will work after its DNS CNAME record points to `Selvakumar-CSE.github.io` and GitHub finishes provisioning HTTPS.
+GitHub Pages is published from the `main` branch and the `/ (root)` folder. The previously selected custom domain could not be resolved in DNS, so it was removed to restore the working GitHub Pages URL.
 
 ## Features
 
@@ -117,22 +116,13 @@ A mobile Lighthouse accessibility audit was run with Lighthouse 13.8.0.
 - Demo: `submission/FE_412623104043_Demo.mp4`
 - Responsive screenshots: `submission/responsive-mobile.png`, `submission/responsive-tablet.png`, `submission/responsive-desktop.png`
 
-## Publish with GitHub Pages and the Custom Domain
+## GitHub Pages Deployment
 
-1. Open https://github.com/Selvakumar-CSE/412623104043.
-2. Select **Settings**.
-3. Select **Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**.
-5. Choose `main` and `/ (root)`.
-6. Select **Save**.
-7. Under **Custom domain**, enter `thendral.shopping.com` and save if GitHub does not populate it from the `CNAME` file.
-8. At your DNS provider, create a CNAME record for host `thendral` pointing to `Selvakumar-CSE.github.io`.
-9. After DNS verification and HTTPS provisioning, enable **Enforce HTTPS**.
-
-Verify the custom domain after deployment:
-
-`https://thendral.shopping.com/`
-
-The GitHub Pages fallback remains:
+The website is already deployed using the `main` branch and `/ (root)` source. Its live address is:
 
 `https://selvakumar-cse.github.io/412623104043/`
+
+### Optional custom domain
+
+Only use a custom domain that you own or are authorized to configure. In the repository's **Settings > Pages**, set the custom domain, then add the DNS record required by your provider and verify it in GitHub before enabling **Enforce HTTPS**. A subdomain CNAME normally points to `selvakumar-cse.github.io`. DNS records cannot be created from this repository.
+
