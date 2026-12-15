@@ -5,9 +5,10 @@ A responsive front-end product catalogue and shopping cart built with HTML, CSS 
 ## Live Links
 
 - GitHub repository: https://github.com/Selvakumar-CSE/412623104043
-- GitHub Pages: https://selvakumar-cse.github.io/412623104043/
+- Custom domain: https://thendral.shopping.com/
+- GitHub Pages fallback: https://selvakumar-cse.github.io/412623104043/
 
-The GitHub Pages URL requires Pages to be enabled in **Settings > Pages** using the `main` branch and `/ (root)` folder.
+The custom domain is configured in the repository as `thendral.shopping.com`. GitHub Pages must still be enabled in **Settings > Pages** using the `main` branch and `/ (root)` folder. The domain will work after its DNS CNAME record points to `Selvakumar-CSE.github.io` and GitHub finishes provisioning HTTPS.
 
 ## Features
 
@@ -116,7 +117,7 @@ A mobile Lighthouse accessibility audit was run with Lighthouse 13.8.0.
 - Demo: `submission/FE_412623104043_Demo.mp4`
 - Responsive screenshots: `submission/responsive-mobile.png`, `submission/responsive-tablet.png`, `submission/responsive-desktop.png`
 
-## Publish with GitHub Pages
+## Publish with GitHub Pages and the Custom Domain
 
 1. Open https://github.com/Selvakumar-CSE/412623104043.
 2. Select **Settings**.
@@ -124,7 +125,14 @@ A mobile Lighthouse accessibility audit was run with Lighthouse 13.8.0.
 4. Under **Build and deployment**, select **Deploy from a branch**.
 5. Choose `main` and `/ (root)`.
 6. Select **Save**.
+7. Under **Custom domain**, enter `thendral.shopping.com` and save if GitHub does not populate it from the `CNAME` file.
+8. At your DNS provider, create a CNAME record for host `thendral` pointing to `Selvakumar-CSE.github.io`.
+9. After DNS verification and HTTPS provisioning, enable **Enforce HTTPS**.
 
-After deployment, verify:
+Verify the custom domain after deployment:
+
+`https://thendral.shopping.com/`
+
+The GitHub Pages fallback remains:
 
 `https://selvakumar-cse.github.io/412623104043/`
