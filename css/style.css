@@ -75,10 +75,27 @@ nav a {
 
 .cart-summary {
   margin: 0;
-  padding: 8px 12px;
+  padding: 9px 16px;
+  border: 1px solid #DCE8D5;
   border-radius: 999px;
-  background: var(--cream);
+  background: linear-gradient(135deg, #F0F7EA, var(--cream));
+  box-shadow: 0 5px 16px rgba(27, 94, 32, 0.08);
   font-weight: 700;
+}
+
+.cart-label {
+  color: var(--green-dark);
+}
+
+.cart-details {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.cart-separator {
+  margin: 0 4px;
+  color: #A36A20;
 }
 
 .hero {
@@ -215,10 +232,22 @@ input[type="search"] {
   overflow: hidden;
   background: #fff;
   border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(27, 27, 27, 0.07);
   display: flex;
   flex-direction: column;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.product-card:hover,
+.product-card:focus-within {
+  transform: translateY(-4px);
+  border-color: #B7D6A5;
+  box-shadow: 0 16px 34px rgba(27, 94, 32, 0.13);
+}
+
+.product-card.in-cart {
+  border-color: #A9C89B;
 }
 
 .product-card img {
@@ -226,7 +255,13 @@ input[type="search"] {
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: contain;
-  background: var(--cream);
+  padding: 10px;
+  background: linear-gradient(145deg, #FFF8E1, #F2F7EF);
+  transition: transform 220ms ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.035);
 }
 
 .product-info {
@@ -238,9 +273,12 @@ input[type="search"] {
 }
 
 .product-category {
-  margin: 0 0 4px;
+  margin: 0 0 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
   color: var(--green-dark);
-  font-size: 0.78rem;
+  background: #EDF5E8;
+  font-size: 0.7rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -255,7 +293,8 @@ input[type="search"] {
 .price {
   margin: auto 0 12px;
   padding-top: 10px;
-  font-size: 1.1rem;
+  color: var(--green-dark);
+  font-size: 1.2rem;
   font-weight: 800;
 }
 
@@ -268,13 +307,21 @@ input[type="search"] {
 .add-button {
   width: 100%;
   border: 0;
-  border-radius: 8px;
-  padding: 11px 14px;
-  background: var(--green);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, var(--green), #3F9144);
   color: #fff;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 5px 12px rgba(46, 125, 50, 0.18);
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.add-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, var(--green-dark), var(--green));
+  box-shadow: 0 8px 16px rgba(46, 125, 50, 0.24);
 }
 
 .add-button:disabled {
@@ -283,12 +330,77 @@ input[type="search"] {
   cursor: not-allowed;
 }
 
+.cart-controls {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quantity-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border: 1px solid #DCE8D5;
+  border-radius: 999px;
+  background: #F5F9F1;
+}
+
+.quantity-button {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--green-dark);
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(27, 27, 27, 0.1);
+  transition: transform 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.quantity-button:hover {
+  transform: scale(1.08);
+  background: var(--green);
+  color: #fff;
+}
+
+.increase-button {
+  background: var(--green);
+  color: #fff;
+}
+
+.increase-button:hover {
+  background: var(--green-dark);
+}
+
+.quantity-value {
+  min-width: 1.25rem;
+  color: var(--green-dark);
+  text-align: center;
+  font-weight: 800;
+}
+
 .remove-button {
-  background: #8A341F;
+  padding: 6px 2px;
+  border: 0;
+  background: transparent;
+  color: #8A341F;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .remove-button:hover {
-  background: #6F2917;
+  color: #6F2917;
+  text-decoration: underline;
 }
 
 .empty-state {
@@ -354,5 +466,16 @@ footer a {
   .about-section {
     padding-left: max(20px, calc((100% - 1140px) / 2));
     padding-right: max(20px, calc((100% - 1140px) / 2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

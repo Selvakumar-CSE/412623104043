@@ -56,6 +56,9 @@ function renderProducts() {
     const card = document.createElement("article");
     card.className = "product-card";
 
+    const quantity = getCartQuantity(product.id);
+    card.classList.toggle("in-cart", quantity > 0);
+
     const image = document.createElement("img");
     image.src = product.image || `https://placehold.co/600x400/FFF8E1/1B5E20?text=${encodeURIComponent(product.name)}`;
     image.alt = product.name;
@@ -89,28 +92,75 @@ function renderProducts() {
       info.append(stock);
     }
 
-    const button = document.createElement("button");
-    button.type = "button";
-    const isSelected = isProductInCart(product.id);
-    button.className = isSelected ? "add-button remove-button" : "add-button";
-    button.textContent = !product.inStock
-      ? "Out of stock"
-      : isSelected
-        ? "Deselect product"
-        : "Add to cart";
-    button.disabled = !product.inStock;
+    if (!product.inStock) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "add-button";
+      button.textContent = "Out of stock";
+      button.disabled = true;
+      info.append(button);
+    } else if (quantity > 0) {
+      const controls = document.createElement("div");
+      controls.className = "cart-controls";
+      controls.setAttribute("role", "group");
+      controls.setAttribute("aria-label", `Quantity for ${product.name}`);
 
-    button.addEventListener("click", () => {
-      if (isProductInCart(product.id)) {
-        removeFromCart(product.id);
-      } else {
+      const stepper = document.createElement("div");
+      stepper.className = "quantity-stepper";
+
+      const decreaseButton = document.createElement("button");
+      decreaseButton.type = "button";
+      decreaseButton.className = "quantity-button";
+      decreaseButton.textContent = "−";
+      decreaseButton.setAttribute("aria-label", `Decrease ${product.name} quantity`);
+      decreaseButton.addEventListener("click", () => {
+        decreaseCartQuantity(product.id);
+        renderProducts();
+      });
+
+      const quantityValue = document.createElement("span");
+      quantityValue.className = "quantity-value";
+      quantityValue.textContent = quantity;
+      quantityValue.setAttribute("role", "status");
+      quantityValue.setAttribute("aria-live", "polite");
+      quantityValue.setAttribute("aria-label", `${quantity} in cart`);
+
+      const increaseButton = document.createElement("button");
+      increaseButton.type = "button";
+      increaseButton.className = "quantity-button increase-button";
+      increaseButton.textContent = "+";
+      increaseButton.setAttribute("aria-label", `Increase ${product.name} quantity`);
+      increaseButton.addEventListener("click", () => {
         addToCart(product);
-      }
+        renderProducts();
+      });
 
-      renderProducts();
-    });
+      stepper.append(decreaseButton, quantityValue, increaseButton);
 
-    info.append(button);
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.className = "remove-button";
+      removeButton.textContent = "Remove";
+      removeButton.setAttribute("aria-label", `Remove ${product.name} from cart`);
+      removeButton.addEventListener("click", () => {
+        removeFromCart(product.id);
+        renderProducts();
+      });
+
+      controls.append(stepper, removeButton);
+      info.append(controls);
+    } else {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "add-button";
+      button.textContent = "Add to cart";
+      button.addEventListener("click", () => {
+        addToCart(product);
+        renderProducts();
+      });
+      info.append(button);
+    }
+
     card.append(image, info);
     productGrid.append(card);
   });

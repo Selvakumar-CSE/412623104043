@@ -17,7 +17,7 @@ GitHub Pages is published from the `main` branch and the `/ (root)` folder. The 
 - Case-insensitive product search
 - No-match message when no product satisfies the search
 - Disabled controls for Kodo Millet and Coconut Oil
-- Add-to-cart and deselect-product controls
+- Add-to-cart controls with plus/minus quantity adjustment and remove action
 - Cart item count and calculated cart total
 - Responsive layouts for mobile, tablet and desktop
 - Accessible labels, alt text, keyboard focus styles and ARIA filter states

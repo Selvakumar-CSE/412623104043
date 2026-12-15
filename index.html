@@ -19,9 +19,13 @@
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
-      <p class="cart-summary">
-        Cart: <span id="cart-count">0</span> items |
-        <span id="cart-total">₹0.00</span>
+      <p class="cart-summary" aria-live="polite" aria-atomic="true">
+        <span class="cart-label">Your cart</span>
+        <span class="cart-details">
+          <span id="cart-count">0</span> items
+          <span class="cart-separator" aria-hidden="true">·</span>
+          <span id="cart-total">₹0.00</span>
+        </span>
       </p>
     </div>
   </header>
