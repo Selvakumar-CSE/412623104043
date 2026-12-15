@@ -1,18 +1,28 @@
-// AI-assisted implementation; test all filters and loading/error states in a browser.
 let products = [];
 let selectedCategory = "All";
+
 const productGrid = document.getElementById("product-grid");
 const statusMessage = document.getElementById("status");
 const searchInput = document.getElementById("search-input");
 const resultCount = document.getElementById("result-count");
 const filterButtons = document.getElementById("filter-buttons");
-const formatINR = value => Number(value).toLocaleString("en-IN", {style:"currency",currency:"INR"});
+
+const formatINR = value =>
+  Number(value).toLocaleString("en-IN", {
+    style: "currency",
+    currency: "INR"
+  });
 
 async function loadProducts() {
   statusMessage.textContent = "Loading products…";
+
   try {
     const response = await fetch("data/products.json");
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
     products = await response.json();
     statusMessage.textContent = "";
     renderProducts();
@@ -23,13 +33,17 @@ async function loadProducts() {
     productGrid.replaceChildren();
   }
 }
+
 function renderProducts() {
   const query = searchInput.value.trim().toLowerCase();
+
   const visible = products.filter(product =>
     (selectedCategory === "All" || product.category === selectedCategory) &&
     product.name.toLowerCase().includes(query));
+
   productGrid.replaceChildren();
   resultCount.textContent = `Showing ${visible.length} of ${products.length} products`;
+
   if (!visible.length) {
     const empty = document.createElement("p");
     empty.className = "empty-state";
@@ -37,51 +51,89 @@ function renderProducts() {
     productGrid.append(empty);
     return;
   }
+
   visible.forEach(product => {
     const card = document.createElement("article");
     card.className = "product-card";
+
     const image = document.createElement("img");
-    image.src = `https://placehold.co/300x200?text=${encodeURIComponent(product.id)}`;
+    image.src = product.image || `https://placehold.co/600x400/FFF8E1/1B5E20?text=${encodeURIComponent(product.name)}`;
     image.alt = product.name;
     image.loading = "lazy";
+
+    image.addEventListener("error", () => {
+      image.onerror = null;
+      image.src = `https://placehold.co/600x400/FFF8E1/1B5E20?text=${encodeURIComponent(product.name)}`;
+    });
+
     const info = document.createElement("div");
     info.className = "product-info";
+
     const category = document.createElement("p");
     category.className = "product-category";
     category.textContent = product.category;
+
     const name = document.createElement("h3");
     name.textContent = product.name;
+
     const price = document.createElement("p");
     price.className = "price";
     price.textContent = formatINR(product.price);
+
     info.append(category, name, price);
+
     if (!product.inStock) {
       const stock = document.createElement("p");
       stock.className = "stock-label";
       stock.textContent = "Out of stock";
       info.append(stock);
     }
+
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "add-button";
-    button.textContent = product.inStock ? "Add to cart" : "Out of stock";
+    const isSelected = isProductInCart(product.id);
+    button.className = isSelected ? "add-button remove-button" : "add-button";
+    button.textContent = !product.inStock
+      ? "Out of stock"
+      : isSelected
+        ? "Deselect product"
+        : "Add to cart";
     button.disabled = !product.inStock;
-    button.addEventListener("click", () => addToCart(product));
+
+    button.addEventListener("click", () => {
+      if (isProductInCart(product.id)) {
+        removeFromCart(product.id);
+      } else {
+        addToCart(product);
+      }
+
+      renderProducts();
+    });
+
     info.append(button);
     card.append(image, info);
     productGrid.append(card);
   });
 }
+
 searchInput.addEventListener("input", renderProducts);
+
 filterButtons.addEventListener("click", event => {
   const button = event.target.closest("button[data-category]");
-  if (!button) return;
+
+  if (!button) {
+    return;
+  }
+
   selectedCategory = button.dataset.category;
+
   filterButtons.querySelectorAll("button[data-category]").forEach(item => {
     const selected = item === button;
     item.classList.toggle("active", selected);
     item.setAttribute("aria-pressed", String(selected));
   });
+
   renderProducts();
 });
+
 loadProducts();

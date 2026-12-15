@@ -4,69 +4,79 @@
     "name": "Foxtail Millet 1 kg",
     "category": "Millets",
     "price": 120,
-    "inStock": true
+    "inStock": true,
+    "image": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=max&w=1200&q=90"
   },
   {
     "id": "P02",
     "name": "Little Millet 1 kg",
     "category": "Millets",
     "price": 110,
-    "inStock": true
+    "inStock": true,
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=max&w=1200&q=90"
   },
   {
     "id": "P03",
     "name": "Kodo Millet 1 kg",
     "category": "Millets",
     "price": 130,
-    "inStock": false
+    "inStock": false,
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=max&w=1200&q=90"
   },
   {
     "id": "P04",
     "name": "Cold-pressed Groundnut Oil 1 L",
     "category": "Oils",
     "price": 320,
-    "inStock": true
+    "inStock": true,
+    "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=max&w=1200&q=90"
   },
   {
     "id": "P05",
     "name": "Cold-pressed Sesame Oil 1 L",
     "category": "Oils",
     "price": 450,
-    "inStock": true
+    "inStock": true,
+    "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=max&w=1200&q=90"
   },
   {
     "id": "P06",
     "name": "Coconut Oil 500 ml",
     "category": "Oils",
     "price": 210,
-    "inStock": false
+    "inStock": false,
+    "image": "https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=max&w=1200&q=90"
   },
   {
     "id": "P07",
     "name": "Turmeric Powder 200 g",
     "category": "Spices",
     "price": 90,
-    "inStock": true
+    "inStock": true,
+    "image": "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=max&w=1200&q=90"
   },
   {
     "id": "P08",
     "name": "Sambar Powder 200 g",
     "category": "Spices",
     "price": 85,
-    "inStock": true
+    "inStock": true,
+    "image": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=max&w=1200&q=90"
   },
   {
     "id": "P09",
     "name": "Ragi Murukku 200 g",
     "category": "Snacks",
     "price": 70,
-    "inStock": true
+    "inStock": true,
+    "image": "https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=max&w=1200&q=90"
   },
   {
     "id": "P10",
     "name": "Millet Laddu (pack of 6)",
     "category": "Snacks",
     "price": 150,
-    "inStock": true
+    "inStock": true,
+    "image": "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=max&w=1200&q=90"
   }
 ]
