@@ -9,4 +9,13 @@
 | 5 | getCartTotal | Total loop accesses beyond the last array item | Loop uses `i <= cart.length` | Use `i < cart.length` | Inspect Console during total calculation |
 | 6 | renderCart | Header count shows distinct product lines, not total units | Uses `cart.length` instead of summing quantities | Sum all `item.qty` values | Add Foxtail twice and two other products |
 
+## Verification status
+- All 10 products loaded in the browser.
+- Oils returned 3 products.
+- Search "millet" returned 4 products.
+- Snacks plus "MILLET" returned 1 product.
+- Search "paneer" showed the no-match message.
+- Kodo Millet and Coconut Oil were disabled because they are out of stock.
+- Adding and deselecting Foxtail Millet updated the cart count and ₹ total.
+
 Note: The PDF's text-price/₹NaN line is explicitly an example format, not one of the six seeded bugs. This implementation also converts prices to numbers defensively.

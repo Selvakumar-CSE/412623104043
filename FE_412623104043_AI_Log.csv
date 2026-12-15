@@ -1,0 +1,7 @@
+S.No,Task,AI tool,Prompt I typed (copy exactly),What AI gave (1-2 lines),How I checked it,Correct? (Yes/Partly/No)
+1,Task 1,Github Copilot,"run this file","Started a local Node HTTP server on port 5500","Opened the page and checked index and JSON responses",Yes
+2,Task 1,Github Copilot,"i want product image","Added product image fields and stock image URLs","Validated JSON and loaded the page in a browser",Yes
+3,Task 1,Github Copilot,"add full product image","Changed product image fitting to contain without cropping","Checked card layout at desktop and mobile widths",Yes
+4,Task 2,Github Copilot,"alter the code in structure format","Formatted HTML CSS and JavaScript with consistent structure","Checked JavaScript syntax and verified the page still opened",Yes
+5,Task 3,Github Copilot,"add image in kodo millet,cold-pressed seasame,coconut oil,.millet laddu","Assigned specific image URLs to four products","Checked the four JSON entries and image HTTP responses",Yes
+6,Task 4,Github Copilot,"Based on your JRBA assessment PDF, you are now at the final implementation and submission stage.","Created required Git fix commits and ran the website checklist","Verified git log and browser filter cart stock behavior",Yes
